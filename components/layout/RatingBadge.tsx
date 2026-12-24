@@ -25,7 +25,7 @@ export function RatingBadge({ rating, variant = 'highlight', className }: Rating
       <Text
         className={cn(
           'font-sans-bold',
-          light ? 'text-[10px] text-stone-900' : 'text-xs text-on-secondary-container'
+          light ? 'text-[10px] text-black' : 'text-xs text-on-secondary-container'
         )}>
         {value}
       </Text>

@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 
 export function ActiveTags({ title, tags, icon, summary, onRemove }: ActiveTagsProps) {
   return (
-    <View className="rounded-xl bg-surface-container-lowest p-8 shadow-xl shadow-primary/10">
+    <View className="rounded-xl bg-surface-container-lowest p-8 shadow-xl shadow-black/10">
       <View className="mb-6 flex-row items-end justify-between">
         <Text className="font-serif-bold text-lg">{title}</Text>
         <View className="flex-row items-center gap-2">

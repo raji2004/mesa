@@ -16,7 +16,7 @@ export function ProfileCard({ profile }: ProfileCardProps) {
   const target = next_rank_xp ?? xp;
 
   return (
-    <View className="mb-8 items-center rounded-xl bg-surface-container-low p-8 shadow-xl shadow-primary/10">
+    <View className="mb-8 items-center rounded-xl bg-surface-container-low p-8 shadow-xl shadow-black/10">
       <View className="mb-6">
         <LinearGradient
           colors={[colors.brown, colors['secondary-container']]}
