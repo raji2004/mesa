@@ -28,7 +28,7 @@ export function RecipeGuide({
             setFormFields('steps', [...form.steps, { text: '', minutes: '', ingredients: [] }])
           }
           variant="container"
-          className="h-auto px-5 py-2.5 shadow-none active:scale-95">
+          className="h-auto px-5 py-2.5">
           <Symbol name="add" size={20} className="text-white" />
           <Text className="text-base text-white">Add Step</Text>
         </Button>
@@ -55,13 +55,13 @@ export function RecipeGuide({
           disabled={isPending}
           onPress={onPost}
           variant="action"
-          className="h-auto gap-3 px-16 py-5 shadow-xl shadow-orange-500/30 active:scale-95">
+          className="h-auto gap-3 px-16 py-5">
           <Text className="text-lg">Post to Mesa</Text>
           <Symbol name="send" />
         </Button>
         <View className="flex-row gap-8">
           <Pressable role="button" hitSlop={10} onPress={onBack}>
-            <Text className="text-xs uppercase tracking-widest text-muted-foreground">
+            <Text variant="eyebrowLg" className="font-sans text-muted-foreground">
               Back to Details
             </Text>
           </Pressable>

@@ -19,10 +19,12 @@ export function UploadZone({ title, hint, backdrop, onBrowse }: UploadZoneProps)
         <Symbol name="cloud_upload" size={30} className="text-on-primary-container" />
       </View>
       <Text className="mb-1 font-serif-bold text-xl">{title}</Text>
-      <Text className="mb-6 text-center text-[10px] uppercase tracking-wide text-muted-foreground">
+      <Text
+        variant="eyebrow"
+        className="mb-6 text-center font-sans tracking-wide text-muted-foreground">
         {hint}
       </Text>
-      <Button onPress={onBrowse} className="h-auto px-8 py-3 shadow-black/15 active:scale-95">
+      <Button onPress={onBrowse} className="h-auto px-8 py-3">
         <Text className="font-sans-semibold text-base">Browse</Text>
       </Button>
     </View>

@@ -83,11 +83,11 @@ export function BottomNav({ variant, active, onSelect }: BottomNavProps) {
                     <Symbol
                       name={icon}
                       fill={on}
-                      className={on ? 'text-primary' : 'text-stone-400'}
+                      className={on ? 'text-primary' : 'text-outline'}
                     />
                     <Text
                       variant="eyebrow"
-                      className={cn('font-sans-semibold', on ? 'text-primary' : 'text-stone-400')}>
+                      className={cn('font-sans-semibold', on ? 'text-primary' : 'text-outline')}>
                       {LABELS[tab]}
                     </Text>
                   </View>
@@ -96,13 +96,13 @@ export function BottomNav({ variant, active, onSelect }: BottomNavProps) {
                     style={on && SHADOWS.lg}
                     className={cn(
                       'size-12 items-center justify-center rounded-full',
-                      on && 'size-14 bg-emerald-100'
+                      on && 'size-14 bg-primary-fixed'
                     )}>
                     <Symbol
                       name={icon}
                       fill={on}
                       size={tab === 'create' ? 30 : 24}
-                      className={on ? 'text-emerald-900' : 'text-stone-400'}
+                      className={on ? 'text-primary' : 'text-outline'}
                     />
                   </View>
                 ) : (
@@ -115,7 +115,7 @@ export function BottomNav({ variant, active, onSelect }: BottomNavProps) {
                     <Symbol
                       name={icon}
                       fill={on}
-                      className={on ? 'text-primary-foreground' : 'text-stone-400'}
+                      className={on ? 'text-primary-foreground' : 'text-outline'}
                     />
                   </View>
                 )}

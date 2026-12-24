@@ -113,7 +113,7 @@ export function RecipeDetailsForm({ form, setFormFields, errors, onNext }: Recip
       <Button
         onPress={onNext}
         variant="action"
-        className="mt-6 h-auto gap-3 self-center px-20 py-5 shadow-xl shadow-orange-500/30 active:scale-95">
+        className="mt-6 h-auto gap-3 self-center px-20 py-5">
         <Text className="text-lg uppercase tracking-widest">Next</Text>
         <Symbol name="arrow_forward" />
       </Button>

@@ -19,7 +19,7 @@ export default function Profile() {
           <IconButton
             name="settings"
             label="Settings"
-            iconClassName="text-emerald-900"
+            iconClassName="text-primary"
             onPress={() => router.push('/settings')}
           />
         }

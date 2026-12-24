@@ -37,8 +37,8 @@ export function ChatComposer({ chatId }: ChatComposerProps) {
             returnKeyType="send"
           />
           <View className="absolute right-2 flex-row">
-            <IconButton name="mic" label="Record voice message" iconClassName="text-stone-500" />
-            <IconButton name="image" label="Attach image" iconClassName="text-stone-500" />
+            <IconButton name="mic" label="Record voice message" iconClassName="text-outline" />
+            <IconButton name="image" label="Attach image" iconClassName="text-outline" />
           </View>
         </View>
         <IconButton

@@ -16,14 +16,14 @@ export function SharedRecipeCard({ title, author, rating, image, onView }: Share
       </View>
       <View className="p-5">
         <Text className="mb-1 font-serif-bold text-xl text-primary">{title}</Text>
-        <Text className="mb-4 text-xs tracking-wide text-stone-500">
+        <Text className="mb-4 text-xs tracking-wide text-outline">
           MESA EXCLUSIVE • BY {author.toUpperCase()}
         </Text>
         <View className="flex-row items-center justify-between">
           <View className="size-7 items-center justify-center rounded-full border-2 border-surface-container-low bg-primary-fixed">
             <Text className="font-sans-bold text-[10px]">12k</Text>
           </View>
-          <Button onPress={onView} className="h-auto px-4 py-2.5 shadow-none active:scale-95">
+          <Button onPress={onView} className="h-auto px-4 py-2.5">
             <Text variant="eyebrowLg" className="text-xs">
               View Recipe
             </Text>

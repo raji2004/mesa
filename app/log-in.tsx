@@ -8,7 +8,7 @@ import { useValidator } from '@/hooks/use-validator';
 import { logInSchema } from '@/lib/schemas/auth.schema';
 import { Symbol } from '@/components/ui/symbol';
 import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
+import { Text, textVariants } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -90,12 +90,15 @@ export default function LogIn() {
             disabled={isPending}
             onPress={onSubmit}
             variant="container"
-            className="h-auto rounded-xl py-5 shadow-xl">
+            className="h-auto rounded-xl py-5">
             <Text className="font-sans-semibold text-lg text-on-primary-container">Sign In</Text>
           </Button>
           <OrDivider
             className="pt-2"
-            textClassName="font-sans-semibold text-xs uppercase tracking-[2px] text-muted-foreground"
+            textClassName={textVariants({
+              variant: 'eyebrowLg',
+              className: 'font-sans-semibold tracking-[2px] text-muted-foreground',
+            })}
           />
           <SocialButtons rounded="rounded-xl" />
           <Pressable

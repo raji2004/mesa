@@ -1,3 +1,5 @@
+import { QuickTag } from '@/components/create/QuickTag';
+import { toggle } from '@/lib/toggle';
 import { AvatarPicker } from '@/components/auth/AvatarPicker';
 import { BrandHeader } from '@/components/layout/BrandHeader';
 import { IconButton } from '@/components/layout/IconButton';
@@ -18,7 +20,7 @@ import {
 } from '@/lib/schemas/profile-setup.schema';
 import { cn } from '@/lib/utils';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const LABEL = 'font-sans-bold text-sm tracking-wider text-primary';
@@ -38,13 +40,6 @@ export default function ProfileSetup() {
   };
   const { errors, validate } = useValidator({ store: values, schema: profileSetupSchema });
   const { submit, isPending, error } = useSaveProfile(leave);
-  const toggle = (item: string) =>
-    setFormFields(
-      'interests',
-      values.interests.includes(item)
-        ? values.interests.filter((x) => x !== item)
-        : [...values.interests, item]
-    );
   const onSubmit = () => {
     if (!validate() || isPending) return;
     submit(values);
@@ -55,7 +50,7 @@ export default function ProfileSetup() {
       <BrandHeader
         titleClassName="not-italic text-xl tracking-[4px] uppercase font-serif-bold"
         right={
-          <IconButton name="close" label="Close" iconClassName="text-stone-500" onPress={leave} />
+          <IconButton name="close" label="Close" iconClassName="text-outline" onPress={leave} />
         }
       />
       <KeyboardAvoider>
@@ -97,28 +92,14 @@ export default function ProfileSetup() {
             <View>
               <Text className={cn('mb-4 ml-4 uppercase', LABEL)}>Interests</Text>
               <View className="flex-row flex-wrap gap-3">
-                {interestOptions.map(({ label, value }) => {
-                  const on = values.interests.includes(value);
-                  return (
-                    <Pressable
-                      key={value}
-                      role="checkbox"
-                      aria-checked={on}
-                      onPress={() => toggle(value)}
-                      className={cn(
-                        'rounded-full px-6 py-3',
-                        on ? 'bg-primary' : 'bg-surface-container-high'
-                      )}>
-                      <Text
-                        className={cn(
-                          'font-sans-medium text-sm',
-                          on ? 'text-primary-foreground' : 'text-muted-foreground'
-                        )}>
-                        {label}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
+                {interestOptions.map(({ label, value }) => (
+                  <QuickTag
+                    key={value}
+                    label={label}
+                    on={values.interests.includes(value)}
+                    onPress={() => setFormFields('interests', toggle(values.interests, value))}
+                  />
+                ))}
               </View>
             </View>
           </View>
@@ -131,12 +112,14 @@ export default function ProfileSetup() {
           disabled={isPending}
           onPress={onSubmit}
           variant="accent"
-          className="h-auto gap-3 py-6 shadow-lg shadow-orange-500/30">
+          className="h-auto gap-3 py-6">
           <Text className="text-lg">{editing ? 'Save Changes' : 'Finish Setup'}</Text>
           <Symbol name="arrow_forward" />
         </Button>
         {editing ? null : (
-          <Text className="mt-4 text-center text-[10px] uppercase tracking-[2px] text-muted-foreground">
+          <Text
+            variant="eyebrow"
+            className="mt-4 text-center font-sans tracking-[2px] text-muted-foreground">
             By finishing, you agree to our Epicurean Guidelines
           </Text>
         )}

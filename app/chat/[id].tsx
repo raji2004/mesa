@@ -27,7 +27,7 @@ export default function Thread() {
           contentContainerClassName="gap-6 px-4 py-4"
           ListHeaderComponent={
             <View className="self-center rounded-full bg-surface-container-low px-4 py-1">
-              <Text variant="eyebrow" className="font-sans-semibold text-stone-500">
+              <Text variant="eyebrow" className="font-sans-semibold text-outline">
                 Today
               </Text>
             </View>

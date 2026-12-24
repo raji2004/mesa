@@ -1,3 +1,4 @@
+import { toggle } from '@/lib/toggle';
 import { ActiveTags } from '@/components/create/ActiveTags';
 import { QuickTag } from '@/components/create/QuickTag';
 import { Symbol } from '@/components/ui/symbol';
@@ -7,8 +8,7 @@ import type { ListFieldProps } from '@/types/create-types';
 import { View } from 'react-native';
 
 export function DietaryTagsField({ value, onChange }: ListFieldProps) {
-  const toggle = (tag: string) =>
-    onChange(value.includes(tag) ? value.filter((x) => x !== tag) : [...value, tag]);
+  const flip = (tag: string) => onChange(toggle(value, tag));
 
   return (
     <View className="gap-6">
@@ -25,7 +25,7 @@ export function DietaryTagsField({ value, onChange }: ListFieldProps) {
               key={option.value}
               label={option.label}
               on={value.includes(option.value)}
-              onPress={() => toggle(option.value)}
+              onPress={() => flip(option.value)}
             />
           ))}
         </View>
@@ -35,7 +35,7 @@ export function DietaryTagsField({ value, onChange }: ListFieldProps) {
         tags={value}
         icon="verified"
         summary={`Selected: ${value.length}`}
-        onRemove={toggle}
+        onRemove={flip}
       />
     </View>
   );

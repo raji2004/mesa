@@ -56,7 +56,7 @@ export default function Welcome() {
           <Button
             onPress={() => router.push('/sign-up')}
             variant="container"
-            className="mt-12 h-auto gap-3 py-6 shadow-xl shadow-black/30 active:scale-95">
+            className="mt-12 h-auto gap-3 py-6">
             <Text className="font-sans-semibold text-xl text-white">Get Started</Text>
             <Symbol name="arrow_forward" className="text-white" />
           </Button>

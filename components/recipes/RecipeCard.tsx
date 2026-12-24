@@ -9,7 +9,6 @@ import { useMe } from '@/hooks/use-profile';
 import { useFollow, useLike, useSave } from '@/hooks/use-social';
 import { plural } from '@/lib/plural';
 import { coverUrl } from '@/lib/images';
-import { cn } from '@/lib/utils';
 import type { RecipeCardProps } from '@/types/recipe-types';
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
@@ -34,19 +33,18 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
           />
           <View>
             <Text className="font-sans-bold text-sm">{author.display_name}</Text>
-            <Text className="text-[10px] uppercase tracking-wider text-outline">{author.rank}</Text>
+            <Text variant="eyebrow" className="font-sans tracking-wider text-outline">
+              {author.rank}
+            </Text>
           </View>
         </View>
         {me && me.id !== author.id ? (
           <Button
-            variant="ghost"
+            variant={follow.on ? 'tonal' : 'outline'}
             onPress={follow.toggle}
             hitSlop={8}
-            className={cn(
-              'h-auto border border-primary/20 px-3 py-1',
-              follow.on && 'bg-primary/10'
-            )}>
-            <Text className="text-xs text-primary">{follow.on ? 'Following' : 'Follow'}</Text>
+            className="h-auto px-3 py-1">
+            <Text className="text-xs">{follow.on ? 'Following' : 'Follow'}</Text>
           </Button>
         ) : null}
       </View>
@@ -88,7 +86,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             onPress={() => router.push('/plan')}
           />
         </View>
-        <Button onPress={open} className="h-auto px-5 py-2.5 shadow-black/20 active:scale-95">
+        <Button onPress={open} className="h-auto px-5 py-2.5">
           <Text variant="eyebrow" className="text-[10px]">
             View Recipe
           </Text>

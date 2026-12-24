@@ -1,3 +1,4 @@
+import { toggle } from '@/lib/toggle';
 import { Input } from '@/components/ui/input';
 import { Symbol } from '@/components/ui/symbol';
 import { Text } from '@/components/ui/text';
@@ -7,13 +8,7 @@ import type { StepCardProps } from '@/types/create-types';
 import { Pressable, View } from 'react-native';
 
 export function StepCard({ index, step, ingredients, onChange }: StepCardProps) {
-  const toggle = (item: string) =>
-    onChange({
-      ...step,
-      ingredients: step.ingredients.includes(item)
-        ? step.ingredients.filter((x) => x !== item)
-        : [...step.ingredients, item],
-    });
+  const pin = (item: string) => onChange({ ...step, ingredients: toggle(step.ingredients, item) });
 
   return (
     <View className="gap-3">
@@ -60,7 +55,7 @@ export function StepCard({ index, step, ingredients, onChange }: StepCardProps) 
                   key={item}
                   role="checkbox"
                   aria-checked={on}
-                  onPress={() => toggle(item)}
+                  onPress={() => pin(item)}
                   className={cn(
                     'flex-row items-center gap-1.5 rounded-full border px-3 py-1.5',
                     on ? 'border-primary bg-primary/10' : 'border-outline-variant'

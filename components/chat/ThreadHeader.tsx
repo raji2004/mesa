@@ -26,7 +26,7 @@ export function ThreadHeader({ conversation }: ThreadHeaderProps) {
           {conversation?.name}
         </Text>
         {conversation?.title ? (
-          <Text variant="eyebrow" className="font-sans-semibold text-stone-500">
+          <Text variant="eyebrow" className="font-sans-semibold text-outline">
             {conversation.title}
           </Text>
         ) : null}

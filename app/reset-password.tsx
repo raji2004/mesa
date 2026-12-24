@@ -85,7 +85,7 @@ export default function ResetPassword() {
             disabled={isPending}
             onPress={done ? logIn : onSubmit}
             variant="container"
-            className="h-auto rounded-xl py-5 shadow-xl">
+            className="h-auto rounded-xl py-5">
             <Text className="font-sans-semibold text-lg text-on-primary-container">
               {done ? 'Log In' : 'Update Password'}
             </Text>

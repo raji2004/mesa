@@ -1,3 +1,7 @@
+import { FieldError } from '@/components/layout/FieldError';
+import { useValidator } from '@/hooks/use-validator';
+import { describeIngredient } from '@/lib/ingredients';
+import { ingredientSchema } from '@/lib/schemas/ingredient.schema';
 import { FieldLabel } from '@/components/create/FieldLabel';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,13 +16,11 @@ const field = 'bg-surface-container-lowest px-3 text-sm';
 
 export function IngredientsField({ value, onChange }: IngredientsFieldProps) {
   const { form, setForm, setFormFields } = useFormFields(empty);
+  const { errors, validate } = useValidator({ store: form, schema: ingredientSchema });
   const add = () => {
-    const name = form.name.trim();
-    if (!name) return;
-    onChange([
-      ...value,
-      { name, qty: form.qty.trim() || undefined, unit: form.unit.trim() || undefined },
-    ]);
+    if (!validate()) return;
+    const { name, qty, unit } = ingredientSchema.parse(form);
+    onChange([...value, { name, qty: qty || undefined, unit: unit || undefined }]);
     setForm(empty);
   };
 
@@ -54,10 +56,11 @@ export function IngredientsField({ value, onChange }: IngredientsFieldProps) {
             onChangeText={(v) => setFormFields('name', v)}
             onSubmitEditing={add}
           />
-          <Button variant="container" onPress={add} className="h-auto rounded-lg px-6 shadow-none">
+          <Button variant="container" onPress={add} className="h-auto rounded-lg px-6">
             <Text className="font-sans-semibold text-base text-on-primary-container">Add</Text>
           </Button>
         </View>
+        <FieldError message={errors.name} />
         <View className="flex-row flex-wrap gap-2">
           {value.map(({ qty, unit, name }, i) => (
             <Pressable
@@ -66,7 +69,7 @@ export function IngredientsField({ value, onChange }: IngredientsFieldProps) {
               aria-label={`Remove ${name}`}
               onPress={() => onChange(value.filter((_, n) => n !== i))}
               className="flex-row items-center gap-2 rounded-full bg-surface-container-highest px-3 py-1.5">
-              <Text className="text-sm">{[qty, unit, name].filter(Boolean).join(' ')}</Text>
+              <Text className="text-sm">{describeIngredient({ qty, unit, name })}</Text>
               <Symbol name="close" size={12} />
             </Pressable>
           ))}

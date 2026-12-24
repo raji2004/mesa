@@ -1,3 +1,4 @@
+import { describeIngredient } from '@/lib/ingredients';
 import { plural } from '@/lib/plural';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { StatRow } from '@/components/recipes/StatRow';
@@ -5,12 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Symbol } from '@/components/ui/symbol';
 import { Text } from '@/components/ui/text';
-import type { Ingredient, RecipeMethodProps } from '@/types/recipe-types';
+import type { RecipeMethodProps } from '@/types/recipe-types';
 import { router } from 'expo-router';
 import * as React from 'react';
 import { View } from 'react-native';
-
-const describe = ({ qty, unit, name }: Ingredient) => [qty, unit, name].filter(Boolean).join(' ');
 
 export function RecipeMethod({ recipe }: RecipeMethodProps) {
   const [ready, setReady] = React.useState<number[]>([]);
@@ -32,10 +31,10 @@ export function RecipeMethod({ recipe }: RecipeMethodProps) {
           <View key={i} className="flex-row items-center gap-3 py-2">
             <Checkbox
               checked={ready.includes(i)}
-              aria-label={describe(item)}
+              aria-label={describeIngredient(item)}
               onCheckedChange={(on) => setReady((r) => (on ? [...r, i] : r.filter((x) => x !== i)))}
             />
-            <Text className="flex-1">{describe(item)}</Text>
+            <Text className="flex-1">{describeIngredient(item)}</Text>
           </View>
         ))}
       </View>

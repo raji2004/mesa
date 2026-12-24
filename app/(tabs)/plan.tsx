@@ -53,7 +53,7 @@ export default function Plan() {
       <ScrollView contentContainerClassName="pb-6 pt-6">
         <View className="mb-4 flex-row items-end justify-between px-7">
           <View className="flex-1">
-            <Text className="font-sans-bold text-[10px] uppercase tracking-[2px] text-primary">
+            <Text variant="eyebrow" className="tracking-[2px] text-primary">
               Weekly Cadence
             </Text>
             <Text className="mt-1 font-serif-bold text-4xl" numberOfLines={1} adjustsFontSizeToFit>
@@ -99,10 +99,10 @@ export default function Plan() {
         <Button
           disabled={generate.isPending}
           onPress={() => generate.submit(date)}
-          className="h-auto w-full max-w-xs gap-3 py-4 shadow-2xl shadow-black/30 active:scale-95">
-          <Symbol name="list_alt" className="text-white" />
-          <Text className="tracking-wide text-white">Generate Shopping List</Text>
-          <Symbol name="arrow_forward" className="text-white/50" />
+          className="h-auto w-full max-w-xs gap-3 py-4">
+          <Symbol name="list_alt" className="text-primary-foreground" />
+          <Text className="tracking-wide">Generate Shopping List</Text>
+          <Symbol name="arrow_forward" className="text-primary-foreground/50" />
         </Button>
       </View>
     </SafeAreaView>

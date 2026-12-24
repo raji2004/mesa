@@ -20,10 +20,7 @@ export function SocialButtons({ rounded = 'rounded-lg' }: SocialButtonsProps) {
         <Button
           variant="outline"
           onPress={unavailable('Google')}
-          className={cn(
-            'h-14 flex-1 gap-3 border-outline-variant/30 bg-surface-container-lowest active:bg-surface-container-low',
-            rounded
-          )}>
+          className={cn('h-14 flex-1 gap-3', rounded)}>
           <GoogleMark />
           <Text className="font-sans-semibold text-foreground">Google</Text>
         </Button>

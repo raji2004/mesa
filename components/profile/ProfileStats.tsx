@@ -8,7 +8,7 @@ export function ProfileStats({ stats }: ProfileStatsProps) {
       {stats.map(({ label, value }) => (
         <View key={label} className="flex-1 items-center">
           <Text className="font-sans-bold text-xl">{value}</Text>
-          <Text className="font-sans-medium text-[10px] uppercase tracking-wider text-muted-foreground">
+          <Text variant="eyebrow" className="font-sans-medium tracking-wider text-muted-foreground">
             {label}
           </Text>
         </View>

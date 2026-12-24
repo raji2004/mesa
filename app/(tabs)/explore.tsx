@@ -43,7 +43,7 @@ export default function Explore() {
         ListHeaderComponent={
           <View className="flex-row items-end justify-between px-4 pt-4">
             <Text className="font-serif-bold text-3xl text-primary">Today&apos;s Palette</Text>
-            <Text className="font-sans-bold text-[10px] uppercase tracking-[2px] text-outline">
+            <Text variant="eyebrow" className="tracking-[2px] text-outline">
               {formatDate(new Date())}
             </Text>
           </View>
@@ -53,7 +53,7 @@ export default function Explore() {
         aria-label="Cook something"
         onPress={() => router.push('/create')}
         size="icon"
-        className="absolute bottom-6 right-6 size-14 shadow-2xl shadow-black/40 active:scale-95">
+        className="absolute bottom-6 right-6 size-14">
         <Symbol name="restaurant" />
       </Button>
     </SafeAreaView>

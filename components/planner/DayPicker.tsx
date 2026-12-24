@@ -36,13 +36,18 @@ export function DayPicker({ days, value, onChange }: DayPickerProps) {
                 : 'w-[72px] border border-outline-variant/10 bg-surface-container-lowest py-5'
             )}>
             <Text
+              variant="eyebrow"
               className={cn(
-                'mb-2 font-sans-bold text-[10px] uppercase',
-                on ? 'text-white/80' : 'text-outline/60'
+                'mb-2 tracking-normal',
+                on ? 'text-primary-foreground/80' : 'text-outline/60'
               )}>
               {day.toLocaleDateString('en-US', { weekday: 'short' })}
             </Text>
-            <Text className={cn('font-serif-bold', on ? 'text-2xl text-white' : 'text-lg')}>
+            <Text
+              className={cn(
+                'font-serif-bold',
+                on ? 'text-2xl text-primary-foreground' : 'text-lg'
+              )}>
               {day.getDate()}
             </Text>
             {on ? <View className="mt-2 size-1.5 rounded-full bg-secondary-container" /> : null}

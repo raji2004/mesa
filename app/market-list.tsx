@@ -1,5 +1,4 @@
 import { BottomNav } from '@/components/layout/BottomNav';
-import { EmptyState } from '@/components/layout/EmptyState';
 import { KeyboardAvoider } from '@/components/layout/KeyboardAvoider';
 import { QueryState } from '@/components/layout/QueryState';
 import { TopBar } from '@/components/layout/TopBar';
@@ -43,7 +42,7 @@ export default function MarketList() {
                   </View>
                 </View>
                 <AddItemField />
-                {listError ? <EmptyState message={listError} /> : null}
+                <QueryState error={listError} isPending={false} />
               </View>
             </View>
           }

@@ -16,7 +16,7 @@ export function ProfileCard({ profile }: ProfileCardProps) {
   const target = next_rank_xp ?? xp;
 
   return (
-    <View className="mb-8 items-center rounded-xl bg-surface-container-low p-8 shadow-xl shadow-emerald-900/10">
+    <View className="mb-8 items-center rounded-xl bg-surface-container-low p-8 shadow-xl shadow-primary/10">
       <View className="mb-6">
         <LinearGradient
           colors={[colors.brown, colors['secondary-container']]}
@@ -26,7 +26,7 @@ export function ProfileCard({ profile }: ProfileCardProps) {
           <UserAvatar name={name} source={avatar_url ?? undefined} size="xl" />
         </LinearGradient>
         <View className="absolute -bottom-2 self-center rounded-full border border-white/20 bg-rank px-4 py-1 shadow-lg shadow-black/20">
-          <Text className="font-sans-bold text-[10px] uppercase tracking-wider text-white">
+          <Text variant="eyebrow" className="tracking-wider text-white">
             {rank}
           </Text>
         </View>
@@ -62,11 +62,11 @@ export function ProfileCard({ profile }: ProfileCardProps) {
       />
 
       <Button
-        variant="ghost"
+        variant="tonal"
         onPress={() => router.push({ pathname: '/profile-setup', params: { edit: '1' } })}
-        className="mt-6 h-auto w-full bg-primary/10 py-3 active:bg-primary/20">
-        <Symbol name="edit" size={16} className="text-primary" />
-        <Text className="text-base text-primary">Edit Profile</Text>
+        className="mt-6 h-auto w-full py-3">
+        <Symbol name="edit" size={16} className="text-primary-soft-foreground" />
+        <Text className="text-base">Edit Profile</Text>
       </Button>
     </View>
   );

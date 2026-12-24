@@ -18,13 +18,13 @@ export function ConversationRow({ chat, onPress }: ConversationRowProps) {
             <Text className="font-sans-bold text-lg" numberOfLines={1}>
               {chat.name}
             </Text>
-            <Text className="font-sans-medium text-xs text-stone-500">{chat.time}</Text>
+            <Text className="font-sans-medium text-xs text-outline">{chat.time}</Text>
           </View>
           <Text
             numberOfLines={1}
             className={cn(
               'text-sm leading-6',
-              chat.unread ? 'font-sans-medium text-muted-foreground' : 'text-stone-500'
+              chat.unread ? 'font-sans-medium text-muted-foreground' : 'text-outline'
             )}>
             {chat.preview}
           </Text>
@@ -33,7 +33,7 @@ export function ConversationRow({ chat, onPress }: ConversationRowProps) {
       <IconButton
         name="photo_camera"
         label={`Send ${chat.name} a photo`}
-        iconClassName="text-stone-400"
+        iconClassName="text-outline"
       />
     </View>
   );

@@ -21,8 +21,8 @@ const styles = {
   profile: {
     bar: 'gap-2 px-4',
     icon: 'arrow_back_ios',
-    iconClass: 'text-emerald-900',
-    title: 'text-2xl text-emerald-900 dark:text-emerald-100',
+    iconClass: 'text-primary',
+    title: 'text-2xl text-primary',
   },
 } as const;
 

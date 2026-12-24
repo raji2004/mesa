@@ -1,3 +1,7 @@
+import { FieldError } from '@/components/layout/FieldError';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { router } from 'expo-router';
 import { Text } from '@/components/ui/text';
 import { searchParams } from '@/lib/search-params';
 import { useQueryState } from 'nuqs';
@@ -8,7 +12,7 @@ import { IconButton } from '@/components/layout/IconButton';
 import { KeyboardAvoider } from '@/components/layout/KeyboardAvoider';
 import { useRecipeForm } from '@/hooks/use-recipe-form';
 import * as React from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Create() {
@@ -18,11 +22,9 @@ export default function Create() {
     setStep(next);
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
-  const { form, setFormFields, errors, post, isPending, error } = useRecipeForm(() =>
-    goTo('details')
-  );
+  const studio = useRecipeForm(() => goTo('details'));
+  const { form, setFormFields, errors, post, isPending, error } = studio;
   const fields = { form, setFormFields, errors };
-  const [notice, setNotice] = React.useState('');
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-background">
@@ -30,20 +32,33 @@ export default function Create() {
         icon={null}
         className="h-20 px-8"
         right={
-          <IconButton
-            name="edit_note"
-            label="Recipe drafts"
-            size={30}
-            iconClassName="text-primary"
-            onPress={() => setNotice('Recipe drafts are not available yet.')}
-          />
+          <>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={!studio.canSave || studio.isSaving}
+              onPress={studio.saveDraft}
+              className={cn(!studio.canSave && 'opacity-40')}>
+              <Text className="text-primary">{studio.isSaving ? 'Saving…' : 'Save draft'}</Text>
+            </Button>
+            <IconButton
+              name="edit_note"
+              label="Recipe drafts"
+              size={30}
+              iconClassName="text-primary"
+              onPress={() => router.push('/drafts')}
+            />
+          </>
         }
       />
-      {notice ? (
-        <Text variant="caption" className="px-8 text-center">
-          {notice}
-        </Text>
-      ) : null}
+      <View className="px-8">
+        <FieldError message={studio.draftError} />
+        {studio.isSaved && !studio.draftError ? (
+          <Text variant="caption" className="text-center">
+            Draft saved.
+          </Text>
+        ) : null}
+      </View>
       <KeyboardAvoider>
         <ScrollView
           ref={scroll}

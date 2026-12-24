@@ -61,7 +61,7 @@ export function MealSlot({ label, entries, onAdd, onRemove }: MealSlotProps) {
           <View className="size-14 items-center justify-center rounded-full border border-outline-variant/10 bg-card shadow-sm shadow-black/10">
             <Symbol name="add_circle" size={30} className="text-outline/40" />
           </View>
-          <Text className="font-sans-semibold text-xs uppercase tracking-wide text-outline/40">
+          <Text variant="eyebrowLg" className="font-sans-semibold tracking-wide text-outline/40">
             Add {label}
           </Text>
         </Pressable>

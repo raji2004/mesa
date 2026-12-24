@@ -76,10 +76,7 @@ export default function SignUp() {
             />
           </View>
           <FieldError message={error} />
-          <Button
-            disabled={isPending}
-            onPress={onSubmit}
-            className="mt-6 h-16 rounded-xl shadow-lg active:scale-95">
+          <Button disabled={isPending} onPress={onSubmit} className="mt-6 h-16 rounded-xl">
             <Text className="text-lg">Sign Up</Text>
             <Symbol name="arrow_forward" className="text-primary-foreground" />
           </Button>

@@ -46,7 +46,7 @@ export function MessageGroupView({ group, conversation }: MessageGroupViewProps)
       <View className="max-w-[85%] items-end gap-1 self-end">
         {bubbles}
         {status ? (
-          <Text className="mt-1 text-[10px] uppercase tracking-widest text-stone-400">
+          <Text variant="eyebrow" className="mt-1 font-sans text-outline">
             {status}
           </Text>
         ) : null}
