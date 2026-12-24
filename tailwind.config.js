@@ -1,4 +1,15 @@
 const { hairlineWidth } = require('nativewind/theme');
+const plugin = require('tailwindcss/plugin');
+const { light, dark, radius } = require('./theme/tokens');
+
+const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
+
+const cssVars = (palette) =>
+  Object.fromEntries(Object.entries(palette).map(([name, hex]) => [`--${name}`, channels(hex)]));
+
+const colors = Object.fromEntries(
+  Object.keys(light).map((name) => [name, `rgb(var(--${name}) / <alpha-value>)`])
+);
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -7,67 +18,33 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
-      colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
-        popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
-        },
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
-        },
+      colors,
+      borderRadius: Object.fromEntries(Object.entries(radius).map(([k, v]) => [k, `${v}px`])),
+      borderWidth: { hairline: hairlineWidth() },
+      // React Native needs one family per weight, so weight lives in the family name.
+      fontFamily: {
+        sans: ['Inter_400Regular'],
+        'sans-medium': ['Inter_500Medium'],
+        'sans-semibold': ['Inter_600SemiBold'],
+        'sans-bold': ['Inter_700Bold'],
+        serif: ['NotoSerif_400Regular'],
+        'serif-bold': ['NotoSerif_700Bold'],
+        'serif-italic': ['NotoSerif_400Regular_Italic'],
+        'serif-bold-italic': ['NotoSerif_700Bold_Italic'],
       },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-      },
-      borderWidth: {
-        hairline: hairlineWidth(),
-      },
-      keyframes: {
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' },
-        },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
-        },
-      },
-      animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
+      // Keep in sync with lib/utils.ts so tailwind-merge treats these as sizes.
+      fontSize: {
+        display: ['40px', { lineHeight: '48px' }],
+        headline: ['30px', { lineHeight: '36px' }],
+        title: ['24px', { lineHeight: '30px' }],
+        subtitle: ['20px', { lineHeight: '26px' }],
+        overline: ['12px', { lineHeight: '16px', letterSpacing: '1.6px' }],
       },
     },
   },
-  future: {
-    hoverOnlyWhenSupported: true,
-  },
-  plugins: [require('tailwindcss-animate')],
+  future: { hoverOnlyWhenSupported: true },
+  plugins: [
+    require('tailwindcss-animate'),
+    plugin(({ addBase }) => addBase({ ':root': cssVars(light), '.dark:root': cssVars(dark) })),
+  ],
 };

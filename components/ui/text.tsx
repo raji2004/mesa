@@ -5,61 +5,39 @@ import * as React from 'react';
 import { Platform, Text as RNText, type Role } from 'react-native';
 
 const textVariants = cva(
-  cn(
-    'text-foreground text-base',
-    Platform.select({
-      web: 'select-text',
-    })
-  ),
+  cn('font-sans text-base text-foreground', Platform.select({ web: 'select-text' })),
   {
     variants: {
       variant: {
         default: '',
-        h1: cn(
-          'text-center text-4xl font-extrabold tracking-tight',
-          Platform.select({ web: 'scroll-m-20 text-balance' })
-        ),
-        h2: cn(
-          'border-border border-b pb-2 text-3xl font-semibold tracking-tight',
-          Platform.select({ web: 'scroll-m-20 first:mt-0' })
-        ),
-        h3: cn('text-2xl font-semibold tracking-tight', Platform.select({ web: 'scroll-m-20' })),
-        h4: cn('text-xl font-semibold tracking-tight', Platform.select({ web: 'scroll-m-20' })),
-        p: 'mt-3 leading-7 sm:mt-6',
-        blockquote: 'mt-4 border-l-2 pl-3 italic sm:mt-6 sm:pl-6',
-        code: cn(
-          'bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold'
-        ),
-        lead: 'text-muted-foreground text-xl',
-        large: 'text-lg font-semibold',
-        small: 'text-sm font-medium leading-none',
-        muted: 'text-muted-foreground text-sm',
+        display: 'font-serif-bold text-display',
+        headline: 'font-serif-bold text-headline text-primary',
+        title: 'font-serif-bold text-title',
+        subtitle: 'font-serif-bold text-subtitle',
+        section: 'font-serif-italic text-subtitle',
+        lead: 'text-base leading-6 text-muted-foreground',
+        label: 'font-sans-semibold text-sm',
+        small: 'text-sm leading-5',
+        muted: 'text-sm leading-5 text-muted-foreground',
+        caption: 'text-xs text-muted-foreground',
+        overline: 'font-sans-bold text-overline uppercase text-muted-foreground',
+        eyebrow: 'font-sans-bold text-[10px] uppercase tracking-widest',
+        eyebrowLg: 'font-sans-bold text-xs uppercase tracking-widest',
       },
     },
-    defaultVariants: {
-      variant: 'default',
-    },
+    defaultVariants: { variant: 'default' },
   }
 );
 
 type TextVariantProps = VariantProps<typeof textVariants>;
-
 type TextVariant = NonNullable<TextVariantProps['variant']>;
 
-const ROLE: Partial<Record<TextVariant, Role>> = {
-  h1: 'heading',
-  h2: 'heading',
-  h3: 'heading',
-  h4: 'heading',
-  blockquote: Platform.select({ web: 'blockquote' as Role }),
-  code: Platform.select({ web: 'code' as Role }),
-};
-
-const ARIA_LEVEL: Partial<Record<TextVariant, string>> = {
-  h1: '1',
-  h2: '2',
-  h3: '3',
-  h4: '4',
+const HEADING_LEVEL: Partial<Record<TextVariant, string>> = {
+  display: '1',
+  headline: '1',
+  title: '2',
+  subtitle: '3',
+  section: '3',
 };
 
 const TextClassContext = React.createContext<string | undefined>(undefined);
@@ -71,19 +49,18 @@ function Text({
   ...props
 }: React.ComponentProps<typeof RNText> &
   React.RefAttributes<typeof RNText> &
-  TextVariantProps & {
-    asChild?: boolean;
-  }) {
+  TextVariantProps & { asChild?: boolean }) {
   const textClass = React.useContext(TextClassContext);
   const Component = asChild ? Slot : RNText;
+  const level = variant ? HEADING_LEVEL[variant] : undefined;
   return (
     <Component
       className={cn(textVariants({ variant }), textClass, className)}
-      role={variant ? ROLE[variant] : undefined}
-      aria-level={variant ? ARIA_LEVEL[variant] : undefined}
+      role={level ? ('heading' as Role) : undefined}
+      aria-level={level}
       {...props}
     />
   );
 }
 
-export { Text, TextClassContext };
+export { Text, TextClassContext, textVariants };

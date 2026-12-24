@@ -39,3 +39,5 @@ yarn-error.*
 
 expo-env.d.ts
 # @end expo-cli
+# backend URL and other local settings
+.env

@@ -1,77 +1,77 @@
+import { Symbol } from '@/components/ui/symbol';
 import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
-import { Link, Stack } from 'expo-router';
-import { MoonStarIcon, StarIcon, SunIcon } from 'lucide-react-native';
-import { useColorScheme } from 'nativewind';
-import * as React from 'react';
-import { Image, type ImageStyle, View } from 'react-native';
+import { useSignedIn } from '@/lib/api/session';
+import { IMAGES } from '@/lib/images';
+import { BlurView } from 'expo-blur';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Redirect, router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-const LOGO = {
-  light: require('@/assets/images/react-native-reusables-light.png'),
-  dark: require('@/assets/images/react-native-reusables-dark.png'),
-};
-
-const SCREEN_OPTIONS = {
-  title: 'React Native Reusables',
-  headerTransparent: true,
-  headerRight: () => <ThemeToggle />,
-};
-
-const IMAGE_STYLE: ImageStyle = {
-  height: 76,
-  width: 76,
-};
-
-export default function Screen() {
-  const { colorScheme } = useColorScheme();
+export default function Welcome() {
+  if (useSignedIn()) return <Redirect href="/explore" />;
 
   return (
-    <>
-      <Stack.Screen options={SCREEN_OPTIONS} />
-      <View className="flex-1 items-center justify-center gap-8 p-4">
-        <Image source={LOGO[colorScheme ?? 'light']} style={IMAGE_STYLE} resizeMode="contain" />
-        <View className="gap-2 p-4">
-          <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
-            1. Edit <Text variant="code">app/index.tsx</Text> to get started.
-          </Text>
-          <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
-            2. Save to see your changes instantly.
+    <View className="flex-1 bg-black">
+      <StatusBar style="light" />
+      <Image
+        source={IMAGES.shakshuka}
+        contentFit="cover"
+        style={StyleSheet.absoluteFill}
+        accessibilityLabel="Shakshuka"
+      />
+      <LinearGradient
+        colors={['rgba(250,249,248,0.4)', 'transparent', 'rgba(26,28,28,0.8)']}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <SafeAreaView className="flex-1 justify-between px-8 pb-8 pt-6">
+        <View className="flex-row items-center gap-3 self-center rounded-full bg-media-surface/80 px-10 py-4 shadow-xl shadow-black/10">
+          <Symbol name="restaurant_menu" className="text-primary-container" />
+          <Text className="font-serif-bold text-2xl tracking-[4px] text-primary-container">
+            MESA
           </Text>
         </View>
-        <View className="flex-row gap-2">
-          <Link href="https://reactnativereusables.com" asChild>
-            <Button>
-              <Text>Browse the Docs</Text>
-            </Button>
-          </Link>
-          <Link href="https://github.com/founded-labs/react-native-reusables" asChild>
-            <Button variant="ghost">
-              <Text>Star the Repo</Text>
-              <Icon as={StarIcon} />
-            </Button>
-          </Link>
+
+        <View>
+          <View className="overflow-hidden rounded-xl border border-white/10">
+            <BlurView intensity={25} tint="dark" style={StyleSheet.absoluteFill} />
+            {/* Slightly darker than the design so the white text stays readable. */}
+            <View className="items-center bg-black/25 p-8">
+              <Text className="text-center font-serif text-5xl leading-[60px] text-white">
+                Discover.{'\n'}Cook.{'\n'}
+                <Text className="font-serif text-5xl leading-[60px] text-media-accent">Rise.</Text>
+              </Text>
+              <Text className="mt-6 text-center text-lg leading-7 text-media-text/90">
+                Your digital kitchen journal for the modern epicurean.
+              </Text>
+            </View>
+          </View>
+
+          <Button
+            onPress={() => router.push('/sign-up')}
+            variant="container"
+            className="mt-12 h-auto gap-3 py-6 shadow-xl shadow-black/30 active:scale-95">
+            <Text className="font-sans-semibold text-xl text-white">Get Started</Text>
+            <Symbol name="arrow_forward" className="text-white" />
+          </Button>
+          <Pressable
+            role="button"
+            hitSlop={12}
+            onPress={() => router.push('/log-in')}
+            className="mt-6 flex-row justify-center gap-1.5">
+            <Text className="text-sm uppercase tracking-widest text-media-muted/60">
+              Already a member?
+            </Text>
+            <Text className="font-sans-bold text-sm uppercase tracking-widest text-white underline">
+              Log In
+            </Text>
+          </Pressable>
         </View>
-      </View>
-    </>
-  );
-}
-
-const THEME_ICONS = {
-  light: SunIcon,
-  dark: MoonStarIcon,
-};
-
-function ThemeToggle() {
-  const { colorScheme, toggleColorScheme } = useColorScheme();
-
-  return (
-    <Button
-      onPressIn={toggleColorScheme}
-      size="icon"
-      variant="ghost"
-      className="ios:size-9 rounded-full web:mx-4">
-      <Icon as={THEME_ICONS[colorScheme ?? 'light']} className="size-5" />
-    </Button>
+      </SafeAreaView>
+    </View>
   );
 }

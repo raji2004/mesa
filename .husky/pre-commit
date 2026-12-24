@@ -1,0 +1,4 @@
+# macOS GUI clients do not inherit the terminal PATH.
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.bun/bin"
+
+bunx lint-staged
