@@ -1,9 +1,15 @@
-import { forgotPassword, logIn, register, logOut as revoke } from '@/api/auth/auth-api';
+import {
+  forgotPassword,
+  logIn,
+  register,
+  logOut as revoke,
+  resetPassword,
+} from '@/api/auth/auth-api';
 import { useApiMutation } from '@/hooks/use-api';
 import { getTokens, setTokens } from '@/lib/api/session';
 import { queryClient } from '@/lib/query-client';
 import type { ApiResult } from '@/types/api-types';
-import type { Credentials, Session } from '@/types/auth-types';
+import type { Credentials, PasswordReset, Session } from '@/types/auth-types';
 
 function useSession(call: (body: Credentials) => Promise<ApiResult<Session>>, onDone: () => void) {
   return useApiMutation(
@@ -24,6 +30,17 @@ export const useLogIn = (onDone: () => void) => useSession(logIn, onDone);
 export const useRegister = (onDone: () => void) => useSession(register, onDone);
 
 export const useForgotPassword = () => useApiMutation(forgotPassword);
+
+export const useResetPassword = () =>
+  useApiMutation(async (body: PasswordReset) => {
+    const result = await resetPassword(body);
+    // The server ends every session, so this device's is dead too.
+    if (result.success) {
+      await setTokens(null);
+      queryClient.clear();
+    }
+    return result;
+  });
 
 export async function logOut() {
   const tokens = await getTokens();

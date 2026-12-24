@@ -1,5 +1,5 @@
 import { request } from '@/lib/api/client';
-import type { Credentials, Session } from '@/types/auth-types';
+import type { Credentials, PasswordReset, Session } from '@/types/auth-types';
 
 export function logIn(body: Credentials) {
   return request<Session>('/auth/login', { method: 'POST', body });
@@ -15,4 +15,11 @@ export function logOut(refreshToken: string) {
 
 export function forgotPassword(email: string) {
   return request<null>('/auth/password/forgot', { method: 'POST', body: { email } });
+}
+
+export function resetPassword({ token, password }: PasswordReset) {
+  return request<null>('/auth/password/reset', {
+    method: 'POST',
+    body: { token, new_password: password },
+  });
 }

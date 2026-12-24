@@ -32,7 +32,7 @@ export { ErrorBoundary } from 'expo-router';
 
 SplashScreen.preventAutoHideAsync();
 
-const PUBLIC = /^\/($|sign-up$|log-in$|recipe\/)/;
+const PUBLIC = /^\/($|sign-up$|log-in$|reset-password$|recipe\/)/;
 
 export default function RootLayout() {
   const { colorScheme } = useColorScheme();

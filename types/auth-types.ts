@@ -13,3 +13,5 @@ export type AvatarPickerProps = {
 export type SocialButtonsProps = { rounded?: string };
 
 export type OrDividerProps = { className?: string; textClassName?: string };
+
+export type PasswordReset = { token: string; password: string };

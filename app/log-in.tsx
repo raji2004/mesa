@@ -69,16 +69,22 @@ export default function LogIn() {
               autoComplete="current-password"
             />
           </View>
-          <Pressable
-            role="button"
-            hitSlop={8}
-            disabled={!form.email || forgot.isPending}
-            onPress={() => forgot.submit(form.email.trim())}
-            className="self-end">
-            <Text className="font-sans-semibold text-xs text-primary">
-              {sent ? 'Check your email for a reset link' : 'Forgot password?'}
-            </Text>
-          </Pressable>
+          <View className="flex-row justify-between">
+            <Pressable role="button" hitSlop={8} onPress={() => router.push('/reset-password')}>
+              <Text className="font-sans-semibold text-xs text-muted-foreground">
+                Have a reset code?
+              </Text>
+            </Pressable>
+            <Pressable
+              role="button"
+              hitSlop={8}
+              disabled={!form.email || forgot.isPending}
+              onPress={() => forgot.submit(form.email.trim())}>
+              <Text className="font-sans-semibold text-xs text-primary">
+                {sent ? 'Check your email for a reset link' : 'Forgot password?'}
+              </Text>
+            </Pressable>
+          </View>
           <FieldError message={error ?? forgot.error} />
           <Button
             disabled={isPending}

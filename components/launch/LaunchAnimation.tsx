@@ -2,6 +2,7 @@ import { LaunchWordmark } from '@/components/launch/LaunchWordmark';
 import { LOGO } from '@/lib/logo';
 import { THEME } from '@/lib/theme';
 import type { LaunchAnimationProps } from '@/types/launch-types';
+import { StatusBar } from 'expo-status-bar';
 import * as React from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -62,6 +63,7 @@ export function LaunchAnimation({ onDone }: LaunchAnimationProps) {
       aria-hidden
       style={[StyleSheet.absoluteFill, { backgroundColor: colors.primary }, overlay]}
       className="items-center justify-center">
+      <StatusBar style="light" />
       <Animated.View style={mark} className="items-center">
         <View style={{ width: SIZE, height: SIZE }}>
           <Animated.View
