@@ -24,7 +24,9 @@ function unwrap<T>({ data, status }: AxiosResponse): ApiResult<T> {
   const parsed = errorSchema.safeParse(data);
   if (!parsed.success) return { success: false, error: `Unexpected response (${status})` };
   const { code, message, fields } = parsed.data.error;
-  return { success: false, error: message, code, fields: fields ?? undefined };
+  const details = Object.entries(fields ?? {}).map(([field, reason]) => `${field}: ${reason}`);
+  const error = [message, ...details].join('\n');
+  return { success: false, error, code, fields: fields ?? undefined };
 }
 
 async function renewTokens(refreshToken: string) {

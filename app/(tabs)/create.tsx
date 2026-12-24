@@ -1,3 +1,4 @@
+import { Text } from '@/components/ui/text';
 import { searchParams } from '@/lib/search-params';
 import { useQueryState } from 'nuqs';
 import { RecipeDetailsForm } from '@/components/create/RecipeDetailsForm';
@@ -21,6 +22,7 @@ export default function Create() {
     goTo('details')
   );
   const fields = { form, setFormFields, errors };
+  const [notice, setNotice] = React.useState('');
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-background">
@@ -33,9 +35,15 @@ export default function Create() {
             label="Recipe drafts"
             size={30}
             iconClassName="text-primary"
+            onPress={() => setNotice('Recipe drafts are not available yet.')}
           />
         }
       />
+      {notice ? (
+        <Text variant="caption" className="px-8 text-center">
+          {notice}
+        </Text>
+      ) : null}
       <KeyboardAvoider>
         <ScrollView
           ref={scroll}

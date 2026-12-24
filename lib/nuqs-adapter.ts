@@ -24,7 +24,8 @@ function useExpoRouterAdapter(): AdapterInterface {
       ...Object.fromEntries(search),
     });
   }, []);
-  const getSearchParamsSnapshot = React.useCallback(() => latest.current, []);
+  // A copy, because nuqs edits the snapshot in place and removed keys are found by comparing.
+  const getSearchParamsSnapshot = React.useCallback(() => new URLSearchParams(latest.current), []);
 
   return { searchParams, pathname, updateUrl, getSearchParamsSnapshot };
 }

@@ -51,7 +51,8 @@ export function BottomNav({ variant, active, onSelect }: BottomNavProps) {
               <>
                 <View
                   className={cn(
-                    'rounded-full px-5 py-1',
+                    // The background is always set: Android drops the rounding of one added later.
+                    'overflow-hidden rounded-full bg-transparent px-5 py-1',
                     on && 'bg-primary-fixed',
                     on && variant === 'market' && 'px-7 py-2'
                   )}>

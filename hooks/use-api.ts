@@ -46,6 +46,8 @@ export function useApiList<T>(
     items: pages.flatMap((page) => (page.success ? page.data.items : [])),
     error: failed?.success === false ? failed.error : query.error?.message,
     isPending: enabled && query.isPending,
+    refresh: () => void query.refetch(),
+    isRefreshing: query.isRefetching && !query.isFetchingNextPage,
     loadMore: () => {
       if (query.hasNextPage && !query.isFetchingNextPage) query.fetchNextPage();
     },

@@ -24,6 +24,7 @@ export function RecipeDetailsForm({ form, setFormFields, errors, onNext }: Recip
         The Studio
       </Text>
       <ShowcaseUpload value={form.photos} onChange={(v) => setFormFields('photos', v)} />
+      <FieldError message={errors.photos} />
 
       <View className="gap-2">
         <FieldLabel>Recipe Title</FieldLabel>
@@ -107,6 +108,7 @@ export function RecipeDetailsForm({ form, setFormFields, errors, onNext }: Recip
           ingredients: form.ingredients.map((i) => i.name),
         }}
       />
+      <FieldError message={errors.tags} />
 
       <Button
         onPress={onNext}

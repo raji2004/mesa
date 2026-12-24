@@ -6,17 +6,19 @@ import { IMAGES } from '@/lib/images';
 import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Welcome() {
+  // Screens pushed on top keep this one mounted, so its light status bar must step aside.
+  const focused = useIsFocused();
   if (useSignedIn()) return <Redirect href="/explore" />;
 
   return (
     <View className="flex-1 bg-black">
-      <StatusBar style="light" />
+      {focused ? <StatusBar style="light" /> : null}
       <Image
         source={IMAGES.shakshuka}
         contentFit="cover"

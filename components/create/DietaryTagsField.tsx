@@ -31,6 +31,7 @@ export function DietaryTagsField({ value, onChange }: ListFieldProps) {
         </View>
       </View>
       <ActiveTags
+        title="Dietary Labels"
         tags={value}
         icon="verified"
         summary={`Selected: ${value.length}`}

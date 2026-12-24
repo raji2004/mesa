@@ -1,3 +1,4 @@
+import { plural } from '@/lib/plural';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { StatRow } from '@/components/recipes/StatRow';
 import { Button } from '@/components/ui/button';
@@ -59,7 +60,7 @@ export function RecipeMethod({ recipe }: RecipeMethodProps) {
         variant="outline"
         onPress={() => router.push({ pathname: '/comments/[id]', params: { id } })}>
         <Symbol name="forum" size={18} />
-        <Text>View all {comments} comments</Text>
+        <Text>View all {plural(comments, 'comment')}</Text>
       </Button>
     </>
   );

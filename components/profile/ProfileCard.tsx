@@ -63,7 +63,7 @@ export function ProfileCard({ profile }: ProfileCardProps) {
 
       <Button
         variant="ghost"
-        onPress={() => router.push('/profile-setup')}
+        onPress={() => router.push({ pathname: '/profile-setup', params: { edit: '1' } })}
         className="mt-6 h-auto w-full bg-primary/10 py-3 active:bg-primary/20">
         <Symbol name="edit" size={16} className="text-primary" />
         <Text className="text-base text-primary">Edit Profile</Text>

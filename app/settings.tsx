@@ -1,3 +1,4 @@
+import { setThemePreference, useThemePreference } from '@/lib/theme-preference';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { TopBar } from '@/components/layout/TopBar';
 import { Button } from '@/components/ui/button';
@@ -6,13 +7,12 @@ import { Text } from '@/components/ui/text';
 import { logOut } from '@/hooks/use-auth';
 import { themeOptions } from '@/lib/options/settings.options';
 import { router } from 'expo-router';
-import { useColorScheme } from 'nativewind';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 /** Draft layout: the design has no settings screen. */
 export default function Settings() {
-  const { colorScheme, setColorScheme } = useColorScheme();
+  const theme = useThemePreference();
 
   return (
     <SafeAreaView className="flex-1 bg-background">
@@ -20,11 +20,7 @@ export default function Settings() {
       <View className="gap-6 px-5">
         <View className="gap-3">
           <SectionHeader title="Appearance" />
-          <SegmentedControl
-            options={themeOptions}
-            value={colorScheme ?? 'light'}
-            onChange={setColorScheme}
-          />
+          <SegmentedControl options={themeOptions} value={theme} onChange={setThemePreference} />
         </View>
         <Button
           variant="outline"

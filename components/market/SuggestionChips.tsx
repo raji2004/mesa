@@ -7,6 +7,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 export function SuggestionChips({ suggestions }: SuggestionChipsProps) {
   const accept = useAcceptSuggestion();
+  if (!suggestions.length) return null;
 
   return (
     <View className="gap-4">

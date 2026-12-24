@@ -40,6 +40,7 @@ export type IconInputProps = InputProps & { icon: SymbolName };
 export type QuickTagProps = { label: string; on?: boolean; onPress: () => void };
 
 export type ActiveTagsProps = {
+  title: string;
   tags: string[];
   icon: SymbolName;
   summary: string;

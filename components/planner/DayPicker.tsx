@@ -2,11 +2,16 @@ import type { DayPickerProps } from '@/types/planner-types';
 import { Text } from '@/components/ui/text';
 import { SHADOWS } from '@/lib/shadows';
 import { cn } from '@/lib/utils';
-import { Pressable, ScrollView, View } from 'react-native';
+import * as React from 'react';
+import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 
 export function DayPicker({ days, value, onChange }: DayPickerProps) {
+  const scroll = React.useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const { width } = useWindowDimensions();
+
   return (
     <ScrollView
+      ref={scroll}
       horizontal
       showsHorizontalScrollIndicator={false}
       contentContainerClassName="items-center gap-3 px-5 py-4">
@@ -19,6 +24,10 @@ export function DayPicker({ days, value, onChange }: DayPickerProps) {
             aria-selected={on}
             aria-label={day.toDateString()}
             onPress={() => onChange(i)}
+            // The selected card is wider, so this runs whenever the selection moves.
+            onLayout={({ nativeEvent: { layout } }) => {
+              if (on) scroll.current?.scrollTo({ x: layout.x - (width - layout.width) / 2 });
+            }}
             style={on && SHADOWS.lg}
             className={cn(
               'items-center rounded-[24px]',

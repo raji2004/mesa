@@ -1,5 +1,7 @@
 import '@/global.css';
 
+import { LaunchAnimation } from '@/components/launch/LaunchAnimation';
+import { loadThemePreference } from '@/lib/theme-preference';
 import { useSignedIn } from '@/lib/api/session';
 import { NuqsAdapter } from '@/lib/nuqs-adapter';
 import { queryClient } from '@/lib/query-client';
@@ -46,8 +48,15 @@ export default function RootLayout() {
   });
 
   const signedIn = useSignedIn();
+  const [themed, setThemed] = React.useState(false);
+  const [launched, setLaunched] = React.useState(false);
+  const finishLaunch = React.useCallback(() => setLaunched(true), []);
   const pathname = usePathname();
-  const ready = (loaded || !!error) && signedIn !== null;
+  const ready = (loaded || !!error) && signedIn !== null && themed;
+
+  React.useEffect(() => {
+    loadThemePreference().finally(() => setThemed(true));
+  }, []);
 
   React.useEffect(() => {
     if (ready) SplashScreen.hideAsync();
@@ -67,6 +76,7 @@ export default function RootLayout() {
           <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
           <Stack screenOptions={{ headerShown: false }} />
           <PortalHost />
+          {launched ? null : <LaunchAnimation onDone={finishLaunch} />}
         </ThemeProvider>
       </QueryClientProvider>
     </NuqsAdapter>

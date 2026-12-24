@@ -12,7 +12,7 @@ import { FlatList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Explore() {
-  const { items, error, isPending, loadMore } = useFeed();
+  const { items, error, isPending, loadMore, refresh, isRefreshing } = useFeed();
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-background">
@@ -32,6 +32,8 @@ export default function Explore() {
       <FlatList
         data={items}
         onEndReached={loadMore}
+        onRefresh={refresh}
+        refreshing={isRefreshing}
         ListEmptyComponent={
           <QueryState error={error} isPending={isPending} empty="No recipes yet." />
         }
@@ -49,6 +51,7 @@ export default function Explore() {
       />
       <Button
         aria-label="Cook something"
+        onPress={() => router.push('/create')}
         size="icon"
         className="absolute bottom-6 right-6 size-14 shadow-2xl shadow-black/40 active:scale-95">
         <Symbol name="restaurant" />

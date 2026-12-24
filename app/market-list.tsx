@@ -9,6 +9,7 @@ import { MarketBanner } from '@/components/market/MarketBanner';
 import { SuggestionChips } from '@/components/market/SuggestionChips';
 import { Text } from '@/components/ui/text';
 import { useCheckItem, useMarketList, useRemoveItem } from '@/hooks/use-market';
+import { plural } from '@/lib/plural';
 import { router } from 'expo-router';
 import { FlatList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -37,7 +38,7 @@ export default function MarketList() {
                   <Text className="font-serif-bold text-xl">Your List</Text>
                   <View className="rounded-full bg-surface-container-high px-3 py-1">
                     <Text className="font-sans-medium text-xs text-outline">
-                      {items.length} items
+                      {plural(items.length, 'item')}
                     </Text>
                   </View>
                 </View>
@@ -64,7 +65,7 @@ export default function MarketList() {
           }
         />
       </KeyboardAvoider>
-      <BottomNav variant="market" active="create" onSelect={(tab) => router.dismissTo(`/${tab}`)} />
+      <BottomNav variant="market" active="plan" onSelect={(tab) => router.dismissTo(`/${tab}`)} />
     </SafeAreaView>
   );
 }

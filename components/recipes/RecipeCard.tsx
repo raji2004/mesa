@@ -5,7 +5,9 @@ import { UserAvatar } from '@/components/layout/UserAvatar';
 import { FieldError } from '@/components/layout/FieldError';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
+import { useMe } from '@/hooks/use-profile';
 import { useFollow, useLike, useSave } from '@/hooks/use-social';
+import { plural } from '@/lib/plural';
 import { coverUrl } from '@/lib/images';
 import { cn } from '@/lib/utils';
 import type { RecipeCardProps } from '@/types/recipe-types';
@@ -17,6 +19,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
   const like = useLike(recipe);
   const save = useSave(recipe);
   const follow = useFollow(author);
+  const { data: me } = useMe();
   const likes = recipe.like_count + Number(like.on) - Number(!!recipe.liked_by_me);
   const open = () => router.push({ pathname: '/recipe/[id]', params: { id } });
 
@@ -34,13 +37,18 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             <Text className="text-[10px] uppercase tracking-wider text-outline">{author.rank}</Text>
           </View>
         </View>
-        <Button
-          variant="ghost"
-          onPress={follow.toggle}
-          hitSlop={8}
-          className={cn('h-auto border border-primary/20 px-3 py-1', follow.on && 'bg-primary/10')}>
-          <Text className="text-xs text-primary">{follow.on ? 'Following' : 'Follow'}</Text>
-        </Button>
+        {me && me.id !== author.id ? (
+          <Button
+            variant="ghost"
+            onPress={follow.toggle}
+            hitSlop={8}
+            className={cn(
+              'h-auto border border-primary/20 px-3 py-1',
+              follow.on && 'bg-primary/10'
+            )}>
+            <Text className="text-xs text-primary">{follow.on ? 'Following' : 'Follow'}</Text>
+          </Button>
+        ) : null}
       </View>
 
       <View>
@@ -55,7 +63,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
       </View>
 
       {/* Right padding keeps "View Recipe" clear of the floating button. */}
-      <View className="flex-row items-center justify-between pb-2 pl-2 pr-20 pt-3">
+      <View className="flex-row items-center justify-between pb-2 pl-2 pr-24 pt-3">
         <View className="flex-row items-center gap-1">
           <IconButton
             name="cooking"
@@ -95,7 +103,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
           hitSlop={8}
           onPress={() => router.push({ pathname: '/comments/[id]', params: { id } })}>
           <Text className="font-sans-medium text-xs text-outline">
-            View all {recipe.comment_count} comments
+            View all {plural(recipe.comment_count, 'comment')}
           </Text>
         </Pressable>
       </View>

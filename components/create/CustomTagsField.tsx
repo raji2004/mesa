@@ -60,6 +60,7 @@ export function CustomTagsField({ value, onChange, context }: TagsFieldProps) {
         <FieldError message={suggest.error} />
       </View>
       <ActiveTags
+        title="Active Tags"
         tags={value}
         icon="check_circle"
         summary={`Tags: ${value.length} (5 to publish)`}

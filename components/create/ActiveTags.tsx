@@ -3,11 +3,11 @@ import { Text } from '@/components/ui/text';
 import type { ActiveTagsProps } from '@/types/create-types';
 import { Pressable, View } from 'react-native';
 
-export function ActiveTags({ tags, icon, summary, onRemove }: ActiveTagsProps) {
+export function ActiveTags({ title, tags, icon, summary, onRemove }: ActiveTagsProps) {
   return (
     <View className="rounded-xl bg-surface-container-lowest p-8 shadow-xl shadow-emerald-900/10">
       <View className="mb-6 flex-row items-end justify-between">
-        <Text className="font-serif-bold text-lg">Active Tags</Text>
+        <Text className="font-serif-bold text-lg">{title}</Text>
         <View className="flex-row items-center gap-2">
           <Symbol name={icon} size={18} className="text-primary-container" />
           <Text className="font-sans-bold text-sm text-primary-container">{summary}</Text>

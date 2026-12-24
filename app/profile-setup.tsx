@@ -17,7 +17,7 @@ import {
   type ProfileSetupValues,
 } from '@/lib/schemas/profile-setup.schema';
 import { cn } from '@/lib/utils';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -25,6 +25,9 @@ const LABEL = 'font-sans-bold text-sm tracking-wider text-primary';
 
 export default function ProfileSetup() {
   const { data: me } = useMe();
+  // The same form serves first-time setup and later edits.
+  const editing = !!useLocalSearchParams().edit;
+  const leave = () => (editing ? router.back() : router.replace('/explore'));
   // Fields show the saved profile until the person changes them.
   const { form, setFormFields } = useFormFields<Partial<ProfileSetupValues>>({});
   const values: ProfileSetupValues = {
@@ -34,7 +37,7 @@ export default function ProfileSetup() {
     avatarUrl: form.avatarUrl ?? me?.avatar_url ?? undefined,
   };
   const { errors, validate } = useValidator({ store: values, schema: profileSetupSchema });
-  const { submit, isPending, error } = useSaveProfile(() => router.replace('/explore'));
+  const { submit, isPending, error } = useSaveProfile(leave);
   const toggle = (item: string) =>
     setFormFields(
       'interests',
@@ -52,18 +55,13 @@ export default function ProfileSetup() {
       <BrandHeader
         titleClassName="not-italic text-xl tracking-[4px] uppercase font-serif-bold"
         right={
-          <IconButton
-            name="close"
-            label="Close"
-            iconClassName="text-stone-500"
-            onPress={() => router.replace('/explore')}
-          />
+          <IconButton name="close" label="Close" iconClassName="text-stone-500" onPress={leave} />
         }
       />
       <KeyboardAvoider>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="px-6 pb-8 pt-8">
           <Text className="mb-4 text-center font-serif-bold text-4xl leading-[44px] text-primary">
-            Let’s set your Table.
+            {editing ? 'Edit your profile.' : 'Let’s set your Table.'}
           </Text>
           <Text className="mb-12 text-center text-lg leading-7 text-muted-foreground">
             Introduce your culinary identity to the Mesa community.
@@ -134,12 +132,14 @@ export default function ProfileSetup() {
           onPress={onSubmit}
           variant="accent"
           className="h-auto gap-3 py-6 shadow-lg shadow-orange-500/30">
-          <Text className="text-lg">Finish Setup</Text>
+          <Text className="text-lg">{editing ? 'Save Changes' : 'Finish Setup'}</Text>
           <Symbol name="arrow_forward" />
         </Button>
-        <Text className="mt-4 text-center text-[10px] uppercase tracking-[2px] text-muted-foreground">
-          By finishing, you agree to our Epicurean Guidelines
-        </Text>
+        {editing ? null : (
+          <Text className="mt-4 text-center text-[10px] uppercase tracking-[2px] text-muted-foreground">
+            By finishing, you agree to our Epicurean Guidelines
+          </Text>
+        )}
       </View>
     </SafeAreaView>
   );
