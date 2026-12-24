@@ -60,6 +60,8 @@ export type RatingBadgeProps = {
 
 export type TabName = 'explore' | 'plan' | 'create' | 'chat' | 'profile';
 
+export type TabGroup = { tabs: TabName[]; className?: string };
+
 /** The design styles the bar differently per screen. */
 export type NavVariant = 'pill' | 'chat' | 'profile' | 'create' | 'market';
 
